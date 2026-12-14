@@ -1,0 +1,47 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "DATABASE_URL=postgres://pulso:pulso@localhost:5434/pulso_reader_test MEILI_HOST=http://localhost:7700 MEILI_MASTER_KEY=devkey vitest run"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@pulso/db": "workspace:*",
+    "@pulso/shared": "workspace:*",
+    "@tanstack/react-query": "^5.108.7",
+    "@trpc/client": "^11.36.13",
+    "@trpc/react-query": "^11.36.13",
+    "@trpc/server": "^11.36.13",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "drizzle-orm": "^0.45.4",
+    "isomorphic-dompurify": "^4.10.0",
+    "lucide-react": "^1.90.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "shadcn": "^4.24.1",
+    "superjson": "^2.2.7",
+    "tailwind-merge": "^3.7.3",
+    "tw-animate-css": "^1.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@11.24.0"
+}

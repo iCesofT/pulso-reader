@@ -1,0 +1,15 @@
+{
+  "name": "pulso-reader",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "dev:web": "pnpm --filter web dev",
+    "dev:worker": "pnpm --filter worker dev",
+    "db:generate": "pnpm --filter db generate",
+    "db:migrate": "pnpm --filter db migrate",
+    "test": "pnpm -r --workspace-concurrency=1 test"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

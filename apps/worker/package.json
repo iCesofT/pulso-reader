@@ -1,0 +1,25 @@
+{
+  "name": "worker",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "test": "DATABASE_URL=postgres://pulso:pulso@localhost:5434/pulso_reader_test MEILI_HOST=http://localhost:7700 MEILI_MASTER_KEY=devkey vitest run"
+  },
+  "dependencies": {
+    "@pulso/db": "workspace:*",
+    "@pulso/shared": "workspace:*",
+    "@mozilla/readability": "^0.6.0",
+    "drizzle-orm": "^0.45.4",
+    "jsdom": "^31.2.0",
+    "node-cron": "^4.6.0",
+    "puppeteer": "^26.1.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

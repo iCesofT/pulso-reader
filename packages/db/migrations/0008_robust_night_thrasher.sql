@@ -1,0 +1,1 @@
+ALTER TABLE "read_later_links" ADD COLUMN "title" text;

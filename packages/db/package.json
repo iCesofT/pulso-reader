@@ -1,0 +1,20 @@
+{
+  "name": "@pulso/db",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "src/client.ts",
+  "scripts": {
+    "generate": "drizzle-kit generate",
+    "migrate": "tsx src/migrate.ts",
+    "test": "DATABASE_URL=postgres://pulso:pulso@localhost:5434/pulso_reader_test vitest run"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.4",
+    "postgres": "^4.3.0"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
+    "vitest": "^5.1.2"
+  }
+}

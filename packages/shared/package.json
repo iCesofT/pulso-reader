@@ -1,0 +1,18 @@
+{
+  "name": "@pulso/shared",
+  "version": "0.0.0",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "DATABASE_URL=postgres://pulso:pulso@localhost:5434/pulso_reader_test vitest run"
+  },
+  "dependencies": {
+    "@pulso/db": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "meilisearch": "^0.64.0",
+    "rss-parser": "^3.13.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

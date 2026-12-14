@@ -1,0 +1,77 @@
+name: pulso-reader
+
+services:
+  postgres:
+    build: { context: docker/postgres }
+    image: pulso-postgres-pgvector
+    environment:
+      POSTGRES_USER: pulso
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pulso}
+      POSTGRES_DB: pulso_reader
+    ports: ["5434:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pulso -d pulso_reader"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+  meilisearch:
+    image: getmeili/meilisearch:v1.10
+    environment:
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:-devkey}
+      MEILI_NO_ANALYTICS: "true"
+    ports: ["7700:7700"]
+    volumes: ["meilidata:/meili_data"]
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:7700/health"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+
+  migrate:
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    command: ["sh", "-c", "cd /app/packages/db && pnpm migrate"]
+    environment:
+      DATABASE_URL: postgres://pulso:${POSTGRES_PASSWORD:-pulso}@postgres:5432/pulso_reader
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  web:
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    environment:
+      DATABASE_URL: postgres://pulso:${POSTGRES_PASSWORD:-pulso}@postgres:5432/pulso_reader
+      MEILI_HOST: http://meilisearch:7700
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:-devkey}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["3000:3000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      meilisearch: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+  worker:
+    build: { context: ., dockerfile: apps/worker/Dockerfile }
+    environment:
+      DATABASE_URL: postgres://pulso:${POSTGRES_PASSWORD:-pulso}@postgres:5432/pulso_reader
+      MEILI_HOST: http://meilisearch:7700
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:-devkey}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      meilisearch: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    ports: ["11434:11434"]
+    volumes: ["ollamadata:/root/.ollama"]
+
+volumes:
+  pgdata:
+  meilidata:
+  ollamadata:
